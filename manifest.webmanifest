@@ -1,0 +1,16 @@
+{
+  "name": "Gitarra – lär dig gitarr",
+  "short_name": "Gitarra",
+  "description": "Lär dig spela gitarr – ett ackord i taget.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11130f",
+  "theme_color": "#11130f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

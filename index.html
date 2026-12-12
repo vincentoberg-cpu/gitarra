@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#11130f">
+    <meta name="description" content="Lär dig spela gitarr – ett ackord i taget.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <title>Gitarra — lär dig gitarr</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Gitarra startsida"><span class="brand-mark">g</span><span>gitarra<span class="brand-dot">.</span></span></a>
+        <div class="topbar-right">
+          <div class="streak-pill" title="Dagar i rad"><span>🔥</span><strong id="streak-count">1</strong></div>
+          <button class="avatar" id="profile-button" aria-label="Visa din profil">A</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" id="home-view" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">MÅNDAG, 12 JUNI <span class="live-dot"></span></p>
+              <h1 id="welcome-title">Dags att spela,<br><span>Alexandra.</span></h1>
+              <p class="muted welcome-copy">Små steg. Stora riff. Är du redo?</p>
+            </div>
+            <div class="level-card"><div class="level-ring"><span id="level-number">1</span></div><div><span class="tiny-label">NIVÅ</span><strong id="level-name">Nybörjare</strong></div></div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="tag"><span class="tag-spark">✦</span> DIN NÄSTA LEKTION</span>
+              <h2>Tre ackord.<br>En hel låt.</h2>
+              <p>Lär dig G, D och Em – och spela din första låt redan idag.</p>
+              <button class="button button-lime" data-view="learn-view">Fortsätt lära <span>↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="guitar-shape"><div class="guitar-neck"></div><div class="guitar-body"></div><div class="guitar-soundhole"></div><div class="guitar-strings"></div></div>
+              <span class="float-note note-a">♪</span><span class="float-note note-b">♫</span>
+            </div>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">DIN UTVECKLING</p><h2>Du är på gång <span class="lime">✦</span></h2></div><button class="text-button" data-view="learn-view">Se allt <span>→</span></button></div>
+          <div class="stats-grid">
+            <article class="stat-card xp-stat"><div class="stat-icon">✦</div><div><span class="stat-label">TOTAL XP</span><strong id="xp-total">120</strong><small><span class="lime">+20</span> idag</small></div><div class="stat-spark">↗</div></article>
+            <article class="stat-card"><div class="stat-icon flame">♨</div><div><span class="stat-label">SVIT</span><strong><span id="streak-stat">1</span> <small>dag</small></strong><small>Fortsätt så!</small></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="stat-card"><div class="stat-icon trophy">♛</div><div><span class="stat-label">PRESTATIONER</span><strong id="achievement-count">1 <small>/ 12</small></strong><small>En bra start!</small></div><div class="achievement-medal">★</div></article>
+          </div>
+
+          <div class="section-heading lesson-heading"><div><p class="eyebrow">LÄR DIG SPELA</p><h2>Din lärstig</h2></div><span class="progress-label">1 AV 8 KLARA</span></div>
+          <div class="path-card">
+            <div class="path-progress"><span></span></div>
+            <div class="path-items">
+              <button class="path-node done" data-lesson="start"><span class="node-icon">✓</span><small>START</small></button>
+              <button class="path-node current" data-lesson="chords"><span class="node-icon">♫</span><small>ACKORD</small></button>
+              <button class="path-node" data-lesson="rhythm"><span class="node-icon">♩</span><small>RYTM</small></button>
+              <button class="path-node" data-lesson="songs"><span class="node-icon">♪</span><small>LÅTAR</small></button>
+              <button class="path-node locked" data-lesson="next"><span class="node-icon">⌑</span><small>LEVEL 2</small></button>
+            </div>
+            <div class="path-caption"><span class="path-badge">DIN NÄSTA LEKTION</span><span>Öppna ackord <b>·</b> 5 min</span><button class="round-arrow" data-view="learn-view">→</button></div>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">ÖVA IDAG</p><h2>Snabbstart</h2></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-view="tools-view"><span class="quick-icon mic-icon">◖</span><span><b>Testa din gitarr</b><small>Lyssna på en ton</small></span><span class="quick-arrow">↗</span></button>
+            <button class="quick-card" data-view="learn-view"><span class="quick-icon chord-icon">♫</span><span><b>Öva ackord</b><small>G, D och Em</small></span><span class="quick-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="view" id="learn-view" aria-labelledby="learn-title">
+          <div class="page-intro"><p class="eyebrow">LÄRSTIG · STEG 2</p><h1 id="learn-title">Dina första<br><span>ackord.</span></h1><p class="muted">Tryck på ett ackord för att se hur du spelar det.</p></div>
+          <div class="lesson-progress"><div><span>LEKTION 1 AV 4</span><b>25%</b></div><div class="progress-track"><span style="width:25%"></span></div></div>
+          <div class="chord-selector" id="chord-selector"></div>
+          <article class="chord-detail" id="chord-detail"></article>
+          <div class="lesson-tip"><span>✦</span><p><b>Gitarra-tipset</b><br>Tryck strängarna strax bakom banden med fingertopparna. Låt strängarna ringa fritt!</p></div>
+          <button class="button button-lime full-button" id="complete-lesson">Markera lektion som klar <span>+20 XP</span></button>
+          <div class="next-lesson"><span class="lock-small">⌑</span><span><b>Nästa: Byt ackord</b><small>Lås upp genom att klara lektionen</small></span><span>→</span></div>
+        </section>
+
+        <section class="view" id="songs-view" aria-labelledby="songs-title">
+          <div class="page-intro"><p class="eyebrow">LÅTBIBLIOTEK</p><h1>Spela dina<br><span>favoriter.</span></h1><p class="muted">Låtar med ackorden precis där du behöver dem.</p></div>
+          <div class="search-wrap"><span>⌕</span><input id="song-search" type="search" placeholder="Sök låt eller artist..." aria-label="Sök låtar"></div>
+          <div class="filter-row"><button class="filter-chip selected">Alla</button><button class="filter-chip">Nybörjare</button><button class="filter-chip">Pop</button><button class="filter-chip">Svenska</button></div>
+          <div id="song-list" class="song-list"></div>
+          <article class="song-sheet hidden" id="song-sheet"></article>
+        </section>
+
+        <section class="view" id="tools-view" aria-labelledby="tools-title">
+          <div class="page-intro"><p class="eyebrow">DINA VERKTYG</p><h1>Stäm in.<br><span>Spela loss.</span></h1><p class="muted">Allt du behöver för att låta bra.</p></div>
+          <article class="tool-card tuner-card">
+            <div class="tool-title-row"><div class="tool-icon">⌁</div><div><span class="eyebrow">GITARRSTÄMMARE</span><h2>Stäm din gitarr</h2></div><span class="free-tag">GRATIS</span></div>
+            <p class="muted">Spela en sträng och se vilken ton du träffar.</p>
+            <div class="tuner-display">
+              <div class="tuner-needle" id="tuner-needle"></div>
+              <div class="tuner-scale"><span>♭</span><span>●</span><span>♯</span></div>
+              <div class="tuner-note" id="tuner-note">—</div><div class="tuner-status" id="tuner-status">Redo att lyssna</div>
+            </div>
+            <div class="string-notes"><span>E<small>6</small></span><span>A<small>5</small></span><span>D<small>4</small></span><span>G<small>3</small></span><span>B<small>2</small></span><span>E<small>1</small></span></div>
+            <button class="button button-lime full-button" id="mic-button"><span class="mic-symbol">◖</span> Starta mikrofontest</button>
+            <p class="permission-note">Mikrofonen används bara här och sparas aldrig.</p>
+          </article>
+          <article class="tool-card metronome-card">
+            <div class="tool-title-row"><div class="tool-icon">◷</div><div><span class="eyebrow">TAKTKÄNSLA</span><h2>Metronom</h2></div><span class="bpm-display"><b id="bpm-value">80</b> BPM</span></div>
+            <div class="tempo-control"><button class="tempo-step" id="bpm-down" aria-label="Sänk tempo">−</button><input id="bpm-slider" type="range" min="40" max="200" value="80" aria-label="Tempo i BPM"><button class="tempo-step" id="bpm-up" aria-label="Höj tempo">+</button></div>
+            <div class="beat-lights" id="beat-lights"><i></i><i></i><i></i><i></i></div>
+            <button class="button button-outline full-button" id="metronome-button">▶ &nbsp; Starta metronom</button>
+          </article>
+        </section>
+
+        <section class="view" id="profile-view" aria-labelledby="profile-title">
+          <div class="page-intro"><p class="eyebrow">DIN PROFIL</p><h1>Stjärnan är<br><span>du.</span></h1></div>
+          <div class="profile-card"><div class="profile-avatar">A</div><h2>Alexandra</h2><p class="muted">Gitarra-medlem sedan idag</p><div class="profile-stats"><div><b id="profile-xp">120</b><small>XP totalt</small></div><div><b id="profile-streak">1</b><small>dagars svit</small></div><div><b>1</b><small>prestation</small></div></div></div>
+          <div class="section-heading"><div><p class="eyebrow">DINA PRESTATIONER</p><h2>Samling</h2></div></div>
+          <div class="achievement-list"><div class="achievement-row unlocked"><span>🌱</span><div><b>Första steget</b><small>Du har startat din resa!</small></div><span>✓</span></div><div class="achievement-row hidden" id="lesson-achievement"><span>🎸</span><div><b>Första lektionen</b><small>Du klarade din första lektion!</small></div><span>✓</span></div><div class="achievement-row"><span>🔥</span><div><b>På rad</b><small>Öva 3 dagar i följd</small></div><span>🔒</span></div><div class="achievement-row"><span>🎸</span><div><b>Ackordmästare</b><small>Lär dig 5 ackord</small></div><span>🔒</span></div></div>
+          <button class="text-button reset-button" id="reset-progress">Återställ sparad progress</button>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Huvudmeny">
+        <button class="nav-item active" data-view="home-view"><span>⌂</span><small>Hem</small></button>
+        <button class="nav-item" data-view="learn-view"><span>♫</span><small>Lär</small></button>
+        <button class="nav-item" data-view="songs-view"><span>▤</span><small>Låtar</small></button>
+        <button class="nav-item" data-view="tools-view"><span>⌁</span><small>Verktyg</small></button>
+        <button class="nav-item" data-view="profile-view"><span>◉</span><small>Profil</small></button>
+      </nav>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
