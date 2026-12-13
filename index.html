@@ -132,5 +132,30 @@
       <div class="toast" id="toast" role="status"></div>
     </div>
     <script src="app.js"></script>
-  </body>
+   <script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyBr6UR5cG3CMSUWdOZKJBY8r64OvOnb1-M",
+
+  authDomain: "gitarra-159ee.firebaseapp.com",
+
+  projectId: "gitarra-159ee",
+
+  storageBucket: "gitarra-159ee.firebasestorage.app",
+
+  messagingSenderId: "753563509570",
+
+  appId: "1:753563509570:web:f2a3e862efe21ed8429edb"
+
+};
+
+const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+</script></body>
 </html>
