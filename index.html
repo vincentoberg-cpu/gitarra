@@ -142,10 +142,8 @@
       import {
         getAuth,
         GoogleAuthProvider,
-        getRedirectResult,
         onAuthStateChanged,
         signInWithPopup,
-        signInWithRedirect,
         signOut
       } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
@@ -204,17 +202,11 @@
         }
       }, showAuthError);
 
-      getRedirectResult(auth).catch(showAuthError);
-
       signInButton.addEventListener("click", async () => {
         signInButton.disabled = true;
         signInButton.textContent = "Ansluter till Google...";
         try {
-          if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-            await signInWithRedirect(auth, provider);
-          } else {
-            await signInWithPopup(auth, provider);
-          }
+          await signInWithPopup(auth, provider);
         } catch (error) {
           showAuthError(error);
         } finally {

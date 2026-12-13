@@ -26,7 +26,7 @@ Inloggningen använder projektets befintliga Firebase-konfiguration och Firebase
 
 1. Öppna **Firebase Console → Authentication → Sign-in method** och aktivera **Google**.
 2. Under **Authentication → Settings → Authorized domains**, kontrollera att `localhost` och `vincentoberg-cpu.github.io` finns med.
-3. Publicera webbplatsen via HTTPS. På datorn öppnas Google i ett popup-fönster; på mobil används en omdirigering.
+3. Publicera webbplatsen via HTTPS. Google-inloggningen öppnas i ett popup-fönster på alla enheter.
 4. Öppna profilsidan och välj **Fortsätt med Google**. Inloggning kopplar Google-profilen till appen, men sparar inte progress i molnet.
 
 ## Innehåll
