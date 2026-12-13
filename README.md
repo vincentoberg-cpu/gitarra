@@ -1,6 +1,6 @@
 # Gitarra
 
-En mobilanpassad gitarrapp på svenska. Den kör helt i webbläsaren utan konto, betalda API:er eller externa bibliotek. Progress sparas i `localStorage`.
+En mobilanpassad gitarrapp på svenska. Appen körs i webbläsaren och kräver inga betalda API:er. Google-inloggning är valfri; övningsprogress sparas lokalt i `localStorage` och synkroniseras inte till kontot.
 
 ## Kör lokalt
 
@@ -19,6 +19,15 @@ Publicera med GitHub Pages genom att välja **Settings → Pages → Deploy from
 Öppna länken i Safari och välj **Dela → Lägg till på hemskärmen**. Appen använder webbmanifest och service worker för att kunna installeras och öppnas offline efter första laddningen. Tillåt mikrofonåtkomst i Safari när du använder stämapparaten.
 
 För mikrofonåtkomst lokalt, öppna appen med `http://localhost:8000` eller använd webbplatsen via HTTPS.
+
+## Google-inloggning
+
+Inloggningen använder projektets befintliga Firebase-konfiguration och Firebase Authentication med Google som leverantör. Den ingår i Firebase kostnadsfria Spark-plan och kräver ingen separat OAuth-server.
+
+1. Öppna **Firebase Console → Authentication → Sign-in method** och aktivera **Google**.
+2. Under **Authentication → Settings → Authorized domains**, kontrollera att `localhost` och `vincentoberg-cpu.github.io` finns med.
+3. Publicera webbplatsen via HTTPS. Google-inloggningen öppnas i ett popup-fönster på alla enheter.
+4. Öppna profilsidan och välj **Fortsätt med Google**. Inloggning kopplar Google-profilen till appen, men sparar inte progress i molnet.
 
 ## Innehåll
 

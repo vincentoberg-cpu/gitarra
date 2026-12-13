@@ -115,7 +115,12 @@
 
         <section class="view" id="profile-view" aria-labelledby="profile-title">
           <div class="page-intro"><p class="eyebrow">DIN PROFIL</p><h1>Stjärnan är<br><span>du.</span></h1></div>
-          <div class="profile-card"><div class="profile-avatar">A</div><h2>Alexandra</h2><p class="muted">Gitarra-medlem sedan idag</p><div class="profile-stats"><div><b id="profile-xp">120</b><small>XP totalt</small></div><div><b id="profile-streak">1</b><small>dagars svit</small></div><div><b>1</b><small>prestation</small></div></div></div>
+          <div class="profile-card"><div class="profile-avatar" id="profile-avatar">A</div><h2 id="profile-name">Alexandra</h2><p class="muted" id="profile-email">Gitarra-medlem sedan idag</p><div class="profile-stats"><div><b id="profile-xp">120</b><small>XP totalt</small></div><div><b id="profile-streak">1</b><small>dagars svit</small></div><div><b>1</b><small>prestation</small></div></div></div>
+          <div class="account-actions">
+            <p class="muted" id="auth-message" aria-live="polite">Logga in för att koppla din Google-profil.</p>
+            <button class="button button-lime full-button" id="google-sign-in">Fortsätt med Google</button>
+            <button class="button button-outline full-button hidden" id="google-sign-out">Logga ut</button>
+          </div>
           <div class="section-heading"><div><p class="eyebrow">DINA PRESTATIONER</p><h2>Samling</h2></div></div>
           <div class="achievement-list"><div class="achievement-row unlocked"><span>🌱</span><div><b>Första steget</b><small>Du har startat din resa!</small></div><span>✓</span></div><div class="achievement-row hidden" id="lesson-achievement"><span>🎸</span><div><b>Första lektionen</b><small>Du klarade din första lektion!</small></div><span>✓</span></div><div class="achievement-row"><span>🔥</span><div><b>På rad</b><small>Öva 3 dagar i följd</small></div><span>🔒</span></div><div class="achievement-row"><span>🎸</span><div><b>Ackordmästare</b><small>Lär dig 5 ackord</small></div><span>🔒</span></div></div>
           <button class="text-button reset-button" id="reset-progress">Återställ sparad progress</button>
@@ -132,30 +137,91 @@
       <div class="toast" id="toast" role="status"></div>
     </div>
     <script src="app.js"></script>
-   <script type="module">
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        onAuthStateChanged,
+        signInWithPopup,
+        signOut
+      } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+      const firebaseConfig = {
+        apiKey: "AIzaSyBr6UR5cG3CMSUWdOZKJBY8r64OvOnb1-M",
+        authDomain: "gitarra-159ee.firebaseapp.com",
+        projectId: "gitarra-159ee",
+        storageBucket: "gitarra-159ee.firebasestorage.app",
+        messagingSenderId: "753563509570",
+        appId: "1:753563509570:web:f2a3e862efe21ed8429edb"
+      };
 
-import { getAuth } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+      const auth = getAuth(initializeApp(firebaseConfig));
+      const provider = new GoogleAuthProvider();
+      const signInButton = document.querySelector("#google-sign-in");
+      const signOutButton = document.querySelector("#google-sign-out");
+      const authMessage = document.querySelector("#auth-message");
 
-const firebaseConfig = {
+      function showAuthError(error) {
+        console.error("Google-inloggning misslyckades:", error);
+        const messages = {
+          "auth/operation-not-allowed": "Aktivera Google som inloggningsmetod i Firebase Console.",
+          "auth/unauthorized-domain": "Lägg till webbplatsens domän i Firebase Console → Authentication → Settings.",
+          "auth/popup-closed-by-user": "Inloggningen avbröts innan den blev klar.",
+          "auth/network-request-failed": "Nätverksfel. Kontrollera anslutningen och försök igen."
+        };
+        const message = messages[error.code] || "Google-inloggningen misslyckades. Försök igen.";
+        authMessage.textContent = message;
+        if (window.toast) window.toast(message);
+      }
 
-  apiKey: "AIzaSyBr6UR5cG3CMSUWdOZKJBY8r64OvOnb1-M",
+      onAuthStateChanged(auth, user => {
+        const profileName = document.querySelector("#profile-name");
+        const profileEmail = document.querySelector("#profile-email");
+        const profileAvatar = document.querySelector("#profile-avatar");
+        const topbarAvatar = document.querySelector("#profile-button");
+        signInButton.classList.toggle("hidden", Boolean(user));
+        signOutButton.classList.toggle("hidden", !user);
 
-  authDomain: "gitarra-159ee.firebaseapp.com",
+        if (user) {
+          const name = user.displayName || user.email || "Gitarra-medlem";
+          const initial = name.trim().charAt(0).toUpperCase() || "A";
+          profileName.textContent = name;
+          profileEmail.textContent = user.email || "Inloggad med Google";
+          profileAvatar.textContent = initial;
+          topbarAvatar.textContent = initial;
+          topbarAvatar.setAttribute("aria-label", `Visa profilen för ${name}`);
+          authMessage.textContent = "Du är inloggad med Google.";
+        } else {
+          profileName.textContent = "Alexandra";
+          profileEmail.textContent = "Gitarra-medlem sedan idag";
+          profileAvatar.textContent = "A";
+          topbarAvatar.textContent = "A";
+          topbarAvatar.setAttribute("aria-label", "Visa din profil");
+          authMessage.textContent = "Logga in för att koppla din Google-profil.";
+        }
+      }, showAuthError);
 
-  projectId: "gitarra-159ee",
+      signInButton.addEventListener("click", async () => {
+        signInButton.disabled = true;
+        signInButton.textContent = "Ansluter till Google...";
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (error) {
+          showAuthError(error);
+        } finally {
+          signInButton.disabled = false;
+          signInButton.textContent = "Fortsätt med Google";
+        }
+      });
 
-  storageBucket: "gitarra-159ee.firebasestorage.app",
-
-  messagingSenderId: "753563509570",
-
-  appId: "1:753563509570:web:f2a3e862efe21ed8429edb"
-
-};
-
-const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-
-</script></body>
+      signOutButton.addEventListener("click", async () => {
+        try {
+          await signOut(auth);
+        } catch (error) {
+          showAuthError(error);
+        }
+      });
+    </script>
+  </body>
 </html>
